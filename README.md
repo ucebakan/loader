@@ -1,13 +1,13 @@
 # loader - ucebakan
 
-Windows x64 için **1.3.13-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.13-public.1) üzerinden dağıtılır.
+Windows x64 için **1.3.14-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.14-public.1) üzerinden dağıtılır.
 
 **Fiziksel disk üzerinde canlı sürücü kabulü henüz tamamlanmadı.** Çevrimdışı testler ve salt okunur metadata kontrolü, fiziksel sürücü kurulumunun başarısı olarak sunulmaz.
 
 ## İndirme ve çalıştırma
 
-1. `loader-ucebakan-1.3.13-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
-2. `loader - ucebakan.exe` ile `DiskSession` klasörünü birlikte tutun. Tek EXE, disk bileşeninin tamamı değildir.
+1. `loader-ucebakan-1.3.14-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
+2. `loader - ucebakan.exe`, `AMIDEWIN` ve `DiskSession` klasörlerini birlikte tutun. Tek EXE, tam paket değildir.
 3. Loader'ı açın; Windows yönetici onayı ister. Disk işlemlerini **Disk Serial…** penceresinden yönetin.
 4. Dosyaları yayımlanan `SHA256SUMS.txt` ile doğrulayabilirsiniz.
 
@@ -28,7 +28,15 @@ Bu paket kişisel profilleri, cihazdan toplanmış tanı geçmişini, debug semb
 
 İmzalı sürücünün PE hata ayıklama kaydındaki derleme yolu referansı korunur; ayrı PDB dosyası paylaşılmaz. Eski, başarısız olduğu bilinen ağ sürücüsü/donanım birleşimleri public varyantta da konservatif olarak reddedilir.
 
-Üçüncü taraf AMIDEWIN araçları bu public pakete dahil değildir. Bunları gerektiren firmware işlemleri, uygun yerel vendor paketi sağlanmadığında kullanılamaz. Disk Serial bileşeni AMIDEWIN'den bağımsızdır.
+AMIDEWIN 5.27.0003; EXE, iki yardımcı SYS, manifest ve özgün yardım/versiyon kanıtlarıyla dahildir. Paket doğrulaması ve cihaz uyumluluk kapıları korunur; paketin bulunması her firmware'de yazma desteği olduğu anlamına gelmez. Eksik/geçersiz AMIDEWIN paketi, firmware hedefi bulunan genel Change işlemini diğer yazıcılar başlamadan durdurur. Disk Serial bileşeni AMIDEWIN'den bağımsızdır.
+
+## Güncellemeler
+
+Bu sürümden itibaren Loader açılışta public GitHub yayınlarını kontrol eder. **Güncellemeler…** penceresinde onay verildiğinde tam ZIP indirilir ve yayın manifesti/SHA-256 değerleri doğrulanır. Loader kapandıktan sonra mevcut dosyaların yedeği alınarak paket değiştirilir; `profiles/` ve yerel işlem kayıtları korunur. Yeni sürümü tekrar normal EXE yolundan açın. İşlem sürücü kurmaz, seri uygulamaz, bilgisayarı yeniden başlatmaz veya güvenlik ayarlarını değiştirmez.
+
+Önceki sürümlerde güncelleyici bulunmadığından ilk geçişte bu ZIP bir kez elle indirilmelidir. İnternet/GitHub erişimi veya kurulum klasörüne yazma izni yoksa mevcut sürüm korunur ve engel gösterilir. Yardımcı, Loader'ın ayrı bir çalışma modudur; PowerShell çalıştırma politikasını değiştirmez. Güncelleme doğrulaması GitHub HTTPS yayınına güvenir; bu işlem Microsoft kod imzası değildir. Pasif disk sürücüsü kuruluysa değişen sürücü paketi otomatik devreye alınmaz.
+
+Normal dosya kopyalama hataları geri alınır. İşlemin zorla sonlandırılması veya elektrik kesintisinde otomatik kurtarma garantisi yoktur; yedek ve işlem günlüğü korunur, yarım işlem görülürse sonraki güncelleme durdurulur. Yönetici yetkili gerçek cihaz güncellemesi henüz canlı kabulden geçmemiştir.
 
 ## Doğrulama sınırı
 
