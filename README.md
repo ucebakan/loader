@@ -1,12 +1,12 @@
 # loader - ucebakan
 
-Windows x64 için **1.3.14-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.14-public.1) üzerinden dağıtılır.
+Windows x64 için **1.3.14-public.2 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.14-public.2) üzerinden dağıtılır.
 
 **Fiziksel disk üzerinde canlı sürücü kabulü henüz tamamlanmadı.** Çevrimdışı testler ve salt okunur metadata kontrolü, fiziksel sürücü kurulumunun başarısı olarak sunulmaz.
 
 ## İndirme ve çalıştırma
 
-1. `loader-ucebakan-1.3.14-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
+1. `loader-ucebakan-1.3.14-public.2.zip` dosyasını indirip tamamını bir klasöre çıkarın.
 2. `loader - ucebakan.exe`, `AMIDEWIN` ve `DiskSession` klasörlerini birlikte tutun. Tek EXE, tam paket değildir.
 3. Loader'ı açın; Windows yönetici onayı ister. Disk işlemlerini **Disk Serial…** penceresinden yönetin.
 4. Dosyaları yayımlanan `SHA256SUMS.txt` ile doğrulayabilirsiniz.
