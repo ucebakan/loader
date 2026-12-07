@@ -1,12 +1,12 @@
 # loader - ucebakan
 
-Windows x64 için **1.3.15-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.15-public.1) üzerinden dağıtılır.
+Windows x64 için **1.3.16-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.16-public.1) üzerinden dağıtılır.
 
 **Fiziksel disk üzerinde canlı sürücü kabulü henüz tamamlanmadı.** Çevrimdışı testler ve salt okunur metadata kontrolü, fiziksel sürücü kurulumunun başarısı olarak sunulmaz.
 
 ## İndirme ve çalıştırma
 
-1. `loader-ucebakan-1.3.15-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
+1. `loader-ucebakan-1.3.16-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
 2. `loader - ucebakan.exe`, `AMIDEWIN` ve `DiskSession` klasörlerini birlikte tutun. Tek EXE, tam paket değildir.
 3. Loader'ı açın; Windows yönetici onayı ister. Disk işlemlerini **Disk Serial…** penceresinden yönetin.
 4. Dosyaları yayımlanan `SHA256SUMS.txt` ile doğrulayabilirsiniz.
@@ -21,10 +21,11 @@ Paket masaüstündeki `LOADER-UCEBAKAN` gibi başka bir klasörde de kullanılab
 
 ## Disk Serial kapsamı
 
-- Windows 11 x64 ve **zaten etkin TESTSIGNING** gerekir. Loader Secure Boot, HVCI veya boot güvenlik politikasını değiştirmez; başka Code Integrity politikaları yüklemeyi engelleyebilir.
+- Windows 11 x64 ve **etkin TESTSIGNING** gerekir. Kapalıysa Disk Serial penceresindeki düğme yönetici yetkisi ve ayrı onayla yalnız mevcut Windows açılış kaydında TESTSIGNING açma isteği gönderir. Normal Windows yeniden başlatması gerekir; bekleyen ayar etkin kabul edilmez. Zaten yönetici olarak çalışan Loader her tıklamada yeni UAC açmaz. Secure Boot isteği engellerse hata gösterilir; Secure Boot, HVCI ve BitLocker otomatik değiştirilmez. Başka Code Integrity politikaları yüklemeyi engelleyebilir.
 - Ortak public test sertifikası ilk kurulum onayında, eksikse Windows güven depolarına eklenir. Özel imzalama anahtarı dağıtılmaz.
 - Desteklenen alt küme, özgün seri alanı ve doğrulanabilir aygıt kimliği olan SATA/NVMe Windows sistem diskidir. Her depolama denetleyicisi/disk için uyumluluk garantisi yoktur.
 - İlk sürücü kurulumu ve hedefe bağlama normal yeniden başlatma ister. Sonraki açılışlarda sürücü pasiftir; alternatif seri yalnız kullanıcı **Seriyi uygula** dediğinde bu oturum için etkinleşir.
+- Kayıtlı kurulum varsa ilk kurulum alanı gizlenir; Loader güncellemesi tekrar sürücü kurdurmaz. Kurulum kaydı okunamıyorsa yeni kurulum engellenir. Güncelleyici değişen sürücü paketini otomatik devreye almaz.
 - Değişen alan standart Windows `StorageDeviceProperty` seri cevabıdır. Disk firmware'i, ATA/NVMe Identify, GPT ve birim serisi bu işlemle değiştirilmez. Bazı üretici araçları özgün seriyi gösterebilir.
 - Normal yeniden başlatmada özgün seri döner. Pasif sürücü/servis/filtre kaydı, kaldırma akışı tamamlanana kadar kalır.
 - Diskin WDF suspend güç geçişinde geçici seri sunumu temizlenir, resume otomatik yeniden uygulamaz. Ekranın sönmesi tek başına böyle bir geçiş değildir. Gerçek cihazdaki S3/S0/S4 uyku kabulü bu paket için doğrulanmış değildir.
