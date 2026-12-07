@@ -1,15 +1,23 @@
 # loader - ucebakan
 
-Windows x64 için **1.3.14-public.2 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.14-public.2) üzerinden dağıtılır.
+Windows x64 için **1.3.15-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.15-public.1) üzerinden dağıtılır.
 
 **Fiziksel disk üzerinde canlı sürücü kabulü henüz tamamlanmadı.** Çevrimdışı testler ve salt okunur metadata kontrolü, fiziksel sürücü kurulumunun başarısı olarak sunulmaz.
 
 ## İndirme ve çalıştırma
 
-1. `loader-ucebakan-1.3.14-public.2.zip` dosyasını indirip tamamını bir klasöre çıkarın.
+1. `loader-ucebakan-1.3.15-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
 2. `loader - ucebakan.exe`, `AMIDEWIN` ve `DiskSession` klasörlerini birlikte tutun. Tek EXE, tam paket değildir.
 3. Loader'ı açın; Windows yönetici onayı ister. Disk işlemlerini **Disk Serial…** penceresinden yönetin.
 4. Dosyaları yayımlanan `SHA256SUMS.txt` ile doğrulayabilirsiniz.
+
+## Uyarılar ve yerel profiller
+
+Uygulama içi onaylar Loader'ın koyu temasıyla gösterilir. Hassas işlem onaylarında varsayılan odak **Vazgeç** üzerindedir; kapatma veya Escape onay vermez. Normal açılışta ilk Disk Serial kurulumunun ardından Windows'un yeniden başlatılması gerektiğini açıklayan bilgilendirme görünür; bu pencere kurulum veya reboot başlatmaz. Dil bu sürümde değiştirilmedi.
+
+`profiles/` altındaki TXT profillerin yanında, EXE ile aynı klasördeki geçerli Loader TXT profilleri de listelenir. Kaynak dosyalar okunurken taşınmaz veya yeniden yazılmaz; eşdeğer kopyalar tek görünür, aynı kimlikte çelişkili içerik hata verir. Yeni kayıtlar `profiles/` içine kaydedilir. Güncelleyici bu dosyaları yönetilen paket listesine almaz.
+
+Paket masaüstündeki `LOADER-UCEBAKAN` gibi başka bir klasörde de kullanılabilir. Tam paketi ve profilleri birlikte tutun, bundan sonra o klasörün EXE'sini açın; güncelleme hedefi açılan EXE'nin bulunduğu klasördür.
 
 ## Disk Serial kapsamı
 
@@ -19,6 +27,7 @@ Windows x64 için **1.3.14-public.2 önsürümü**. Güncel ikili paket [GitHub 
 - İlk sürücü kurulumu ve hedefe bağlama normal yeniden başlatma ister. Sonraki açılışlarda sürücü pasiftir; alternatif seri yalnız kullanıcı **Seriyi uygula** dediğinde bu oturum için etkinleşir.
 - Değişen alan standart Windows `StorageDeviceProperty` seri cevabıdır. Disk firmware'i, ATA/NVMe Identify, GPT ve birim serisi bu işlemle değiştirilmez. Bazı üretici araçları özgün seriyi gösterebilir.
 - Normal yeniden başlatmada özgün seri döner. Pasif sürücü/servis/filtre kaydı, kaldırma akışı tamamlanana kadar kalır.
+- Diskin WDF suspend güç geçişinde geçici seri sunumu temizlenir, resume otomatik yeniden uygulamaz. Ekranın sönmesi tek başına böyle bir geçiş değildir. Gerçek cihazdaki S3/S0/S4 uyku kabulü bu paket için doğrulanmış değildir.
 - Envanter `PrototypeOwnedResources/v1` kapsamındadır: prototipin kendi bağlantıları, servisi ve paketi denetlenir. İlgisiz private DriverDatabase metadata'sı taranmaz; yabancı filtreler korunur. Beklenmeyen kendi bağlantısında işlem durur.
 - Kaldırma gerektiğinde normal yeniden başlatma sonrasında aynı pencereden sürdürülür. Geri yükleme noktası kişisel dosya yedeğinin yerini tutmaz.
 
