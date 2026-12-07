@@ -1,0 +1,35 @@
+# loader - ucebakan
+
+Windows x64 için **1.3.13-public.1 önsürümü**. Güncel ikili paket [GitHub Releases](https://github.com/ucebakan/loader/releases/tag/v1.3.13-public.1) üzerinden dağıtılır.
+
+**Fiziksel disk üzerinde canlı sürücü kabulü henüz tamamlanmadı.** Çevrimdışı testler ve salt okunur metadata kontrolü, fiziksel sürücü kurulumunun başarısı olarak sunulmaz.
+
+## İndirme ve çalıştırma
+
+1. `loader-ucebakan-1.3.13-public.1.zip` dosyasını indirip tamamını bir klasöre çıkarın.
+2. `loader - ucebakan.exe` ile `DiskSession` klasörünü birlikte tutun. Tek EXE, disk bileşeninin tamamı değildir.
+3. Loader'ı açın; Windows yönetici onayı ister. Disk işlemlerini **Disk Serial…** penceresinden yönetin.
+4. Dosyaları yayımlanan `SHA256SUMS.txt` ile doğrulayabilirsiniz.
+
+## Disk Serial kapsamı
+
+- Windows 11 x64 ve **zaten etkin TESTSIGNING** gerekir. Loader Secure Boot, HVCI veya boot güvenlik politikasını değiştirmez; başka Code Integrity politikaları yüklemeyi engelleyebilir.
+- Ortak public test sertifikası ilk kurulum onayında, eksikse Windows güven depolarına eklenir. Özel imzalama anahtarı dağıtılmaz.
+- Desteklenen alt küme, özgün seri alanı ve doğrulanabilir aygıt kimliği olan SATA/NVMe Windows sistem diskidir. Her depolama denetleyicisi/disk için uyumluluk garantisi yoktur.
+- İlk sürücü kurulumu ve hedefe bağlama normal yeniden başlatma ister. Sonraki açılışlarda sürücü pasiftir; alternatif seri yalnız kullanıcı **Seriyi uygula** dediğinde bu oturum için etkinleşir.
+- Değişen alan standart Windows `StorageDeviceProperty` seri cevabıdır. Disk firmware'i, ATA/NVMe Identify, GPT ve birim serisi bu işlemle değiştirilmez. Bazı üretici araçları özgün seriyi gösterebilir.
+- Normal yeniden başlatmada özgün seri döner. Pasif sürücü/servis/filtre kaydı, kaldırma akışı tamamlanana kadar kalır.
+- Envanter `PrototypeOwnedResources/v1` kapsamındadır: prototipin kendi bağlantıları, servisi ve paketi denetlenir. İlgisiz private DriverDatabase metadata'sı taranmaz; yabancı filtreler korunur. Beklenmeyen kendi bağlantısında işlem durur.
+- Kaldırma gerektiğinde normal yeniden başlatma sonrasında aynı pencereden sürdürülür. Geri yükleme noktası kişisel dosya yedeğinin yerini tutmaz.
+
+## Public paket farkları
+
+Bu paket kişisel profilleri, cihazdan toplanmış tanı geçmişini, debug sembollerini ve yerel ağ kartına özel geçmiş uyumluluk kanıtını içermez. Yerel kanıtın çıkarılması MAC yetki kapsamını genişletmez.
+
+İmzalı sürücünün PE hata ayıklama kaydındaki derleme yolu referansı korunur; ayrı PDB dosyası paylaşılmaz. Eski, başarısız olduğu bilinen ağ sürücüsü/donanım birleşimleri public varyantta da konservatif olarak reddedilir.
+
+Üçüncü taraf AMIDEWIN araçları bu public pakete dahil değildir. Bunları gerektiren firmware işlemleri, uygun yerel vendor paketi sağlanmadığında kullanılamaz. Disk Serial bileşeni AMIDEWIN'den bağımsızdır.
+
+## Doğrulama sınırı
+
+Prototipin kapsam/sahiplik ve Loader/sertifika akışı için 180 çevrimdışı kontrol ile salt okunur metadata kontrolü geçmiştir. Public derleme ayrıca gömülü kişisel kimliklerin bulunmaması ve yerel kanıt kapısının devre dışı kalması açısından denetlenir. Yeni fiziksel kurulum, seri uygulama, yeniden başlatma ve kaldırma kabulü **NOT TESTED** durumundadır.
